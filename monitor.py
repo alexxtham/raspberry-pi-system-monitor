@@ -32,7 +32,7 @@ def get_stats():
 
 	## Read CPU Usage
 	CPUcent = subprocess.run(
-		"top -bn 2 -d 0.01 | grep '^%Cpu' | tail -n 1 | gawk '{print $2+$4+$6 \"%\"}' ",
+		"top -bn 2 -d 0.01 | grep '^%Cpu' | tail -n 1 | gawk '{print $2+$4+$6 \"%\"}' ", #run twice for most recent utilization
 		## Grabs line with CPU percentage usages and adds them
 		shell=True,
 		capture_output=True,

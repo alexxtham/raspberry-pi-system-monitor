@@ -10,6 +10,17 @@ from rich.live import Live
 from rich.console import Console
 from rich.panel import Panel
 from monitor import get_stats
+from fan import fan
+import RPi.GPIO as GPIO
+
+
+pin_fan = 8
+
+GPIO.setmode(GPIO.BOARD)
+GPIO.setup(pin_fan, GPIO.OUT) #Fan on pin 8
+p = GPIO.PWM(pin_fan, 50)
+
+p.start(0)
 
 console=Console();
 
@@ -23,13 +34,21 @@ try:
 		while True:
 			uptime, temp, cpusage, ramCent, diskCent = get_stats();
 
+			#make readable for fan()
+			cpu_temp = float(temp.split("=")[1].split("'")[0])
+
+			#Calculate Fan Speed & implement
+			fanCent = fan(cpu_temp)
+			p.ChangeDutyCycle(fanCent)
+
+			#Remove percentage symbols to format with the bars
 			CPUSG = float(cpusage.replace("%", ""))
 			DSKUSG = float(diskCent.replace("%", ""))
 
 			barRAM = Bar(size=100, begin=0, end=ramCent, color = "cyan")
 			barCPUSAGE = Bar(size=100, begin=0, end=CPUSG, color = "magenta")
 			barDSKUSG = Bar(size=100, begin=0, end=DSKUSG, color ="red")
-
+			barFAN = Bar(size=100, begin=0, end=fanCent, color = "green")
 			#Format table
 			table = Table(show_header=False, box=None)
 
@@ -42,15 +61,21 @@ try:
 			table.add_row("CPU usage", barCPUSAGE, f"{cpusage}")
 			table.add_row("RAM usage", barRAM, f"{ramCent:.2f}%")
 			table.add_row("DISK usage", barDSKUSG, f"{diskCent}")
+			table.add_row("FAN usage", barFAN, f"{fanCent}")
 
 			panel = (Align.center(Panel(table, title = "System Monitor")))
 
 			live.update(panel)
-			time.sleep(0.25)
+			time.sleep(0.25) #Update 4 times/sec
 except KeyboardInterrupt:
-	with Live (Align.center(Panel("Exiting Program...")),screen=True) as live:
+	with Live (Align.center(Panel("Exiting Program...")),screen=True) as live: #Personal touch
 		time.sleep(0.8)
 	print("Dashboard Closed\n")
-	sys.exit(0)
+
+finally:
+	p.stop()
+	GPIO.cleanup()
+
+sys.exit(0)
 
 
