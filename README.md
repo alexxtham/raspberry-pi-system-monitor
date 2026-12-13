@@ -18,9 +18,39 @@ Hardware:
 - Raspberry Pi 4 Model B
 - GPIO-controlled cooling fan and compatible control interface
 - CPU heatsinks
+  
 Software:
 - Python 3
 - Linux system utilities (top,awk,df)
 - Rich - terminal dashboard rendering
 - RPi.GPIO - GPIO and PWM control
 - Git and GitHub - version control
+
+Project Structure:
+- monitor.py - Collects system statistics
+- dashboard.py - Basic live dashboard
+- fancontrol.py - Calculates fan speed from CPU temperature
+- barstats.py - Dashboard with percentage bars and fan implementation
+- .gitignore
+
+Dashboard Preview:
+
+
+How It Works:
+
+System Monitoring
+- Python uses Linux system utilities through the subprocess module to collect information about the Raspberry Pi's performance.
+- The collected information is displayed in a continuously updating terminal dashboard using Rich.
+
+Temperature-Based Fan Control
+- The fan controller determines the PWM duty cycle based on CPU temperature.
+- The controller reads the current CPU temperature, selects the corresponding duty cycle, and updates the fan control signal. # Note: PWM duty cycle represents the commanded output, not necessarily the fan's actual RPM.
+
+Installation and Usage:
+
+Prerequisites
+- Raspberry Pi running a compatible Linux operating system.
+- Python 3
+- Required Python libraries: Rich and RPi.GPIO.
+- Linux utilities used by the monitoring commands.
+- Compatible fan control hardware for PWM operation.
