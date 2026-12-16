@@ -75,7 +75,9 @@ cd raspberry-pi-system-monitor
 python3 dashboard.py
 
 ## Launch the dashboard with the percentage bars
-python3 barstats.py (for pi without CPU fan) python3 fanless_barstats.py
+python3 barstats.py
+or:
+python3 fanless_barstats.py
 
 - The fan_integrated version requires compatible, correctly connected GPIO hardware. Verify pin assignments, PWM frequency, and power requirements before operating it.
 - Press Ctrl+C to exit the application.
