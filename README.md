@@ -37,13 +37,13 @@ The project monitors system performance, displays live statistics through a term
 - barstats.py - Dashboard with percentage bars and fan implementation
 - .gitignore
 
-dashboard.py preview:
+### dashboard.py preview:
 <img width="172" height="115" alt="image" src="https://github.com/user-attachments/assets/ca176c38-bc8e-4a73-8242-1e18d877528f" />
 
-barstats.py preview:
+### barstats.py preview:
 <img width="637" height="126" alt="image" src="https://github.com/user-attachments/assets/7942e7bd-7d98-4190-85f6-d8fc416f219b" />
 
-fanless:
+### fanless:
 <img width="637" height="113" alt="image" src="https://github.com/user-attachments/assets/04f363ac-b265-4b04-acd9-e861605b9b3e" />
 
 ## How It Works:
