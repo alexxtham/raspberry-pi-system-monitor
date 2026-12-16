@@ -61,7 +61,7 @@ try:
 			table.add_row("CPU usage", barCPUSAGE, f"{cpusage}")
 			table.add_row("RAM usage", barRAM, f"{ramCent:.2f}%")
 			table.add_row("DISK usage", barDSKUSG, f"{diskCent}")
-			table.add_row("FAN usage", barFAN, f"{fanCent}")
+			table.add_row("FAN usage", barFAN, f"{fanCent}%")
 
 			panel = (Align.center(Panel(table, title = "System Monitor")))
 
