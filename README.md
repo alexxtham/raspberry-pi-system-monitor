@@ -22,7 +22,7 @@ The project monitors system performance, displays live statistics through a term
   
 ### Software:
 - Python 3
-- Linux system utilities (top,awk,df)
+- Linux system utilities (top,awk,df, grep)
 - Rich - terminal dashboard rendering
 - RPi.GPIO - GPIO and PWM control
 - Git and GitHub - version control
